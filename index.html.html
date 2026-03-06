@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أساسيات الشبكات — تعلم بأسلوب مختلف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #E2DDD5;
+    --text-primary: #1A1714;
+    --text-secondary: #4A443C;
+    --text-muted: #7A7168;
+    --accent: #2B5CE6;
+    --accent-light: #EEF2FD;
+    --accent2: #D4440C;
+    --accent2-light: #FDF0EB;
+    --green: #1A6B45;
+    --green-light: #E8F5EE;
+    --purple: #5B2D8E;
+    --purple-light: #F2EBF9;
+    --amber: #92530A;
+    --amber-light: #FDF3E3;
+    --sidebar-w: 280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 40px 0;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .sidebar-logo h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .sidebar-logo p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .progress-bar-wrap {
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .nav-group {
+    padding: 8px 0;
+  }
+
+  .nav-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 6px 20px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 20px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    transition: all 0.15s;
+    cursor: pointer;
+    border-right: 2px solid transparent;
+  }
+
+  .nav-item:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-right-color: var(--accent);
+  }
+
+  .nav-item.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-right-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-right: var(--sidebar-w);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--text-primary);
+    color: white;
+    padding: 60px 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(43,92,230,0.15);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(212,68,12,0.1);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(43,92,230,0.25);
+    color: #93ABFF;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: #B8B3AA;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .stat { }
+
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #7A7168;
+    margin-top: 2px;
+  }
+
+  /* SECTION */
+  .section-group {
+    padding: 0 60px;
+    margin-top: 48px;
+  }
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .group-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .group-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  .group-header span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* TOPIC CARD */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .topic-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .topic-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .topic-title {
+    flex: 1;
+  }
+
+  .topic-title h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .topic-title .en {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 1px;
+  }
+
+  .topic-toggle {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .topic-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .topic-body.open { display: block; }
+
+  /* CONTENT BLOCKS */
+  .block {
+    margin-top: 20px;
+  }
+
+  .block-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .block-label.def { background: var(--accent-light); color: var(--accent); }
+  .block-label.analogy { background: var(--amber-light); color: var(--amber); }
+  .block-label.example { background: var(--green-light); color: var(--green); }
+  .block-label.usage { background: var(--purple-light); color: var(--purple); }
+
+  .block p {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .block strong { color: var(--text-primary); font-weight: 600; }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 10px;
+  }
+
+  .example-box p {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  /* CODE INLINE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--accent2);
+  }
+
+  /* DIAGRAM */
+  .diagram {
+    background: var(--text-primary);
+    color: #E8E4DF;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .diagram .comment { color: #5A6080; }
+  .diagram .highlight { color: #93ABFF; }
+  .diagram .highlight2 { color: #FFB347; }
+  .diagram .highlight3 { color: #6BE58A; }
+
+  /* DIVIDER */
+  hr.soft {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 20px 0;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-right: 0; }
+    .hero, .section-group { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 26px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>🌐 أساسيات الشبكات</h1>
+    <p>25 موضوع • شرح مبسط واحترافي</p>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>تقدمك</span>
+      <span id="progress-text">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">الأساسيات</div>
+    <a class="nav-item" href="#t1"><span class="nav-num">01</span> ما هي الشبكة</a>
+    <a class="nav-item" href="#t2"><span class="nav-num">02</span> LAN / WAN</a>
+    <a class="nav-item" href="#t3"><span class="nav-num">03</span> كيف تتواصل الأجهزة</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">العنونة</div>
+    <a class="nav-item" href="#t4"><span class="nav-num">04</span> IP Address</a>
+    <a class="nav-item" href="#t5"><span class="nav-num">05</span> Private vs Public IP</a>
+    <a class="nav-item" href="#t6"><span class="nav-num">06</span> IPv4 Structure</a>
+    <a class="nav-item" href="#t7"><span class="nav-num">07</span> Subnet Mask</a>
+    <a class="nav-item" href="#t8"><span class="nav-num">08</span> Network ID / Host ID</a>
+    <a class="nav-item" href="#t9"><span class="nav-num">09</span> Default Gateway</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">البروتوكولات</div>
+    <a class="nav-item" href="#t10"><span class="nav-num">10</span> MAC Address</a>
+    <a class="nav-item" href="#t11"><span class="nav-num">11</span> ARP Protocol</a>
+    <a class="nav-item" href="#t12"><span class="nav-num">12</span> DNS</a>
+    <a class="nav-item" href="#t13"><span class="nav-num">13</span> DHCP</a>
+    <a class="nav-item" href="#t14"><span class="nav-num">14</span> ICMP / Ping</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">الاتصال</div>
+    <a class="nav-item" href="#t15"><span class="nav-num">15</span> Ports</a>
+    <a class="nav-item" href="#t16"><span class="nav-num">16</span> Well-Known Ports</a>
+    <a class="nav-item" href="#t17"><span class="nav-num">17</span> Services</a>
+    <a class="nav-item" href="#t18"><span class="nav-num">18</span> TCP</a>
+    <a class="nav-item" href="#t19"><span class="nav-num">19</span> UDP</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">التوجيه</div>
+    <a class="nav-item" href="#t20"><span class="nav-num">20</span> Packets</a>
+    <a class="nav-item" href="#t21"><span class="nav-num">21</span> Routing</a>
+    <a class="nav-item" href="#t22"><span class="nav-num">22</span> NAT</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">الأجهزة</div>
+    <a class="nav-item" href="#t23"><span class="nav-num">23</span> Router / Switch / AP / Firewall</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">الفحص والاستكشاف</div>
+    <a class="nav-item" href="#t24"><span class="nav-num">24</span> Network Scanning</a>
+    <a class="nav-item" href="#t25"><span class="nav-num">25</span> Network Enumeration</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">تعلّم بأسلوب يختلف</div>
+    <h1>أساسيات الشبكات<br>من الصفر للاحتراف</h1>
+    <p>كل موضوع يُشرح بطريقة بشرية — تعريف واضح، مثال من الحياة، تطبيق عملي، وسبب وجوده. بدون حفظ، مع فهم حقيقي.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">25</div>
+        <div class="stat-label">موضوع أساسي</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">مجموعات</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">فائدة عملية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 1: BASICS -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#EEF2FD">🧱</div>
+      <div>
+        <h2>المجموعة الأولى — الأساسيات</h2>
+        <span>فهم ما هي الشبكة وكيف تعمل</span>
+      </div>
+    </div>
+
+    <!-- T1 -->
+    <div class="topic-card" id="t1">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">01</span>
+        <div class="topic-title">
+          <h3>ما هي الشبكة؟</h3>
+          <div class="en">Network Basics</div>
+        </div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>الشبكة ببساطة هي <strong>مجموعة أجهزة مترابطة تستطيع تبادل البيانات</strong> فيما بينها. سواء كانت جهازين في غرفتك أو ملايين الأجهزة حول العالم — كلها "شبكة".</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>تخيّل الشبكة كنظام الطرق في المدينة. الأجهزة هي المباني، والكابلات أو الواي فاي هي الطرق، والبيانات هي السيارات التي تتنقل بينها. بدون طرق — لا تواصل.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>في البيت عندك: لابتوب، جوال، تلفزيون ذكي — كلها متصلة بالراوتر. هذا الراوتر يربطهم ببعض ويخليهم يتشاركون نفس الإنترنت ويتبادلون الملفات. هذي شبكتك المنزلية.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>تفهم الشبكة لأنها <strong>الأساس لكل شيء تقني</strong> — الإنترنت، الأمن السيبراني، تطوير التطبيقات، والسيرفرات. بدون فهمها، ما تقدر تحل أي مشكلة تقنية حقيقية.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T2 -->
+    <div class="topic-card" id="t2">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">02</span>
+        <div class="topic-title">
+          <h3>أنواع الشبكات</h3>
+          <div class="en">LAN / WAN</div>
+        </div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p><strong>LAN (Local Area Network)</strong> = شبكة محلية محدودة المساحة مثل شبكة البيت أو المكتب.<br><strong>WAN (Wide Area Network)</strong> = شبكة واسعة تربط مناطق جغرافية بعيدة — والإنترنت هو أكبر WAN في العالم.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>LAN = حارتك السكنية. الكل يعرف بعض والمسافة قصيرة.<br>WAN = شبكة الطرق السريعة التي تربط المدن والدول. أكبر، أبطأ نسبياً، وأكثر تعقيداً.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>شبكة البيت عندك = LAN. لما تفتح يوتيوب وتوصل لسيرفر في أمريكا = أنت تعبر عبر WAN (الإنترنت). الفرق الأساسي: السرعة والمسافة والتحكم.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>تميّز بينهم عشان <strong>تحل مشاكل الشبكة بشكل صح</strong>. مشكلة في LAN تُحَل بشكل مختلف عن مشكلة في WAN. كذلك مهم في تصميم الشبكات للشركات.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T3 -->
+    <div class="topic-card" id="t3">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">03</span>
+        <div class="topic-title">
+          <h3>كيف تتواصل الأجهزة؟</h3>
+          <div class="en">Device Communication</div>
+        </div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>الأجهزة تتواصل عبر <strong>بروتوكولات</strong> — وهي قواعد متفق عليها لكيفية إرسال واستقبال البيانات. البروتوكول الأشهر هو <strong>TCP/IP</strong> الذي يشغّل الإنترنت كله.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل ما البشر يحتاجون لغة مشتركة للتحدث — الأجهزة تحتاج بروتوكول مشترك. لو جهازك يتكلم بروتوكول مختلف، ما يفهمه الجهاز الثاني. اللغة المشتركة على الإنترنت = TCP/IP.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>لما تكتب google.com في المتصفح، جهازك يرسل طلب عبر TCP/IP لسيرفر جوجل. السيرفر يفهم الطلب لأنه يستخدم نفس البروتوكول، ويرجع لك الصفحة بنفس الطريقة.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>فهم التواصل بين الأجهزة هو <strong>الخطوة الأولى في الأمن السيبراني وتطوير الشبكات</strong>. كل هجوم وكل دفاع يعتمد على فهم كيف تتحدث الأجهزة ببعض.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 2: ADDRESSING -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#FDF3E3">🏠</div>
+      <div>
+        <h2>المجموعة الثانية — العنونة</h2>
+        <span>كيف يعرف كل جهاز عنوانه؟</span>
+      </div>
+    </div>
+
+    <!-- T4 -->
+    <div class="topic-card" id="t4">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">04</span>
+        <div class="topic-title"><h3>عنوان الـ IP</h3><div class="en">IP Address</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>IP Address هو <strong>عنوان رقمي فريد لكل جهاز</strong> متصل بالشبكة. بدونه ما يعرف أحد وين يرسل البيانات. مثل رقم الهاتف — كل جهاز له رقمه الخاص.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>IP Address = عنوان البيت. لما تطلب توصيل من مطعم، تعطيهم عنوانك — الإنترنت يستخدم IP بنفس الفكرة. السيرفر يحتاج عنوانك عشان يرجع لك البيانات.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>عنوان IP جهازك في البيت قد يكون <code>192.168.1.5</code>. لما تطلب صفحة ويب، السيرفر يرسل الصفحة لهذا العنوان بالضبط، فتوصل لجهازك أنت وليس لجهاز جارك.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>تستخدمه في <strong>كل شيء</strong>: تشخيص مشاكل الشبكة، الأمن السيبراني، إعداد السيرفرات، والتواصل بين التطبيقات. هو الأساس الذي تقوم عليه كل الشبكات.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T5 -->
+    <div class="topic-card" id="t5">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">05</span>
+        <div class="topic-title"><h3>IP خاص vs IP عام</h3><div class="en">Private IP vs Public IP</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p><strong>Private IP</strong>: عنوان داخلي يستخدمه الجهاز داخل الشبكة المحلية فقط — لا يُرى من الإنترنت.<br><strong>Public IP</strong>: العنوان الذي يراه العالم الخارجي — يعطيه مزود الإنترنت (ISP) للراوتر.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>Private IP = رقم غرفتك في الفندق (لا يعرفه أحد خارج الفندق).<br>Public IP = عنوان الفندق نفسه (الكل يعرفه). لما يأتيك طرد، يوصل لعنوان الفندق أولاً ثم يوصلونه لغرفتك.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>جهازك: <code>192.168.1.5</code> (Private — داخلي فقط)<br>راوترك: <code>85.112.44.22</code> (Public — يراه الإنترنت)<br>لما تفتح يوتيوب، يرى عنوان الراوتر العام، لا عنوانك الخاص.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>مهم جداً في <strong>الأمن السيبراني</strong> — لأن Private IP لا يُرى من الخارج، هذا يوفر طبقة حماية. كذلك مهم عند إعداد سيرفرات أو VPN.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T6 -->
+    <div class="topic-card" id="t6">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">06</span>
+        <div class="topic-title"><h3>بنية IPv4</h3><div class="en">IPv4 Structure</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>عنوان IPv4 يتكون من <strong>32 بت</strong> مقسمة إلى 4 مجموعات (Octets)، كل مجموعة من 0 إلى 255، مفصولة بنقطة. مثال: <code>192.168.1.1</code></p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل رقم الهاتف الدولي: رمز الدولة + رمز المنطقة + الرقم المحلي. كل جزء من IP له معنى ووظيفة محددة في تحديد موقع الجهاز على الشبكة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+<span class="highlight">192</span> . <span class="highlight2">168</span> . <span class="highlight3">1</span> . 5
+ ↑         ↑        ↑    ↑
+<span class="comment">Octet1  Octet2  Octet3 Octet4</span>
+<span class="comment">كل جزء = 8 bits = 0 إلى 255</span>
+<span class="comment">المجموع = 32 bit = IPv4</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>فهم بنية IPv4 يساعدك في <strong>قراءة وتحليل عناوين IP</strong>، وفهم Subnetting، وتشخيص مشاكل الشبكة بشكل احترافي.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T7 -->
+    <div class="topic-card" id="t7">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">07</span>
+        <div class="topic-title"><h3>قناع الشبكة</h3><div class="en">Subnet Mask</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Subnet Mask هو رقم يساعد الجهاز على <strong>تحديد أي جزء من عنوان IP يمثل الشبكة، وأي جزء يمثل الجهاز نفسه</strong>. الأشهر: <code>255.255.255.0</code></p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل رمز المنطقة في رقم الهاتف. <code>0507</code> يدل على شركة الاتصال والمنطقة، والأرقام الباقية هي رقمك الخاص. Subnet Mask يفصل "عنوان الشبكة" عن "عنوان الجهاز".</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+IP:   <span class="highlight">192.168.1</span>.<span class="highlight2">5</span>
+Mask: <span class="highlight">255.255.255</span>.<span class="highlight3">0</span>
+
+<span class="comment">الجزء الأول (192.168.1) = عنوان الشبكة</span>
+<span class="comment">الجزء الثاني (.5) = عنوان الجهاز</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>الراوتر يستخدم Subnet Mask لمعرفة <strong>هل الجهاز المطلوب في نفس الشبكة أم خارجها</strong>، وبناءً على ذلك يقرر كيف يوصل البيانات.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T8 -->
+    <div class="topic-card" id="t8">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">08</span>
+        <div class="topic-title"><h3>معرّف الشبكة والجهاز</h3><div class="en">Network ID / Host ID</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p><strong>Network ID</strong>: الجزء من IP الذي يحدد الشبكة التي ينتمي إليها الجهاز.<br><strong>Host ID</strong>: الجزء الذي يحدد الجهاز نفسه داخل تلك الشبكة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>Network ID = اسم الحي (مثل: حي النزهة). Host ID = رقم البيت داخل الحي (مثل: بيت رقم 5). بدون الاثنين معاً، ما تقدر توصل الطرد للعنوان الصح.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+IP:      192.168.1.5
+Mask:    255.255.255.0
+
+Network ID: <span class="highlight">192.168.1.0</span>   <span class="comment">← هذا اسم الشبكة</span>
+Host ID:    <span class="highlight2">       .5</span>   <span class="comment">← هذا رقم الجهاز</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>يستخدمه الراوتر لمعرفة <strong>وين يرسل البيانات</strong>. إذا Network ID مطابق = الجهاز في نفس الشبكة، يرسل مباشرة. إذا مختلف = يرسل عبر Gateway.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T9 -->
+    <div class="topic-card" id="t9">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">09</span>
+        <div class="topic-title"><h3>البوابة الافتراضية</h3><div class="en">Default Gateway</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Default Gateway هو <strong>عنوان IP للجهاز الذي يربط شبكتك بالشبكات الخارجية</strong> — عادةً الراوتر. كل بيانات تريد الخروج من شبكتك تمر عبره.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>Default Gateway = مطار المدينة. تريد السفر لخارج المدينة؟ لازم تمر بالمطار. تريد إرسال بيانات لخارج شبكتك؟ لازم تمر بالـ Gateway.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+جهازك: <span class="highlight">192.168.1.5</span>
+Gateway: <span class="highlight2">192.168.1.1</span>  <span class="comment">← الراوتر</span>
+
+لما تفتح يوتيوب:
+جهازك → <span class="highlight2">Gateway (راوترك)</span> → الإنترنت → يوتيوب
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>لو ما عندك Gateway محدد أو غلط، <strong>ما تقدر تتصل بالإنترنت</strong> حتى لو شبكتك المحلية تشتغل. أول شيء تتحقق منه عند مشكلة الإنترنت.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 3: PROTOCOLS -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#E8F5EE">🔌</div>
+      <div>
+        <h2>المجموعة الثالثة — البروتوكولات الأساسية</h2>
+        <span>الأدوات التي تشغّل الشبكة</span>
+      </div>
+    </div>
+
+    <!-- T10 -->
+    <div class="topic-card" id="t10">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">10</span>
+        <div class="topic-title"><h3>عنوان MAC</h3><div class="en">MAC Address</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>MAC Address هو <strong>عنوان فيزيائي فريد مُدمج في كرت الشبكة</strong> (NIC) لكل جهاز. لا يتغير مثل IP. يتكون من 48 بت ويُكتب هكذا: <code>AA:BB:CC:DD:EE:FF</code></p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>MAC = رقم الهوية الوطنية. لا يتغير وفريد لكل شخص. IP = رقم الهاتف — يمكن تغييره. الشبكة المحلية تستخدم MAC للتواصل المباشر بين الأجهزة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>الراوتر في بيتك يحفظ MAC لكل جهاز متصل. لما تريد تحجب جهاز معين من الشبكة، تحجب MAC عنوانه — هذا يُسمى MAC Filtering.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>المفاتيح (Switches) تستخدم MAC للتوصيل داخل الشبكة المحلية. مهم أيضاً في <strong>الأمن السيبراني وتتبع الأجهزة</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T11 -->
+    <div class="topic-card" id="t11">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">11</span>
+        <div class="topic-title"><h3>بروتوكول ARP</h3><div class="en">ARP Protocol</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>ARP (Address Resolution Protocol) هو البروتوكول الذي <strong>يترجم IP إلى MAC</strong>. الجهاز يعرف IP الوجهة لكن لازم يعرف MAC عشان يوصل البيانات فعلياً.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل ما تعرف اسم شخص (IP) لكن ما تعرف وجهه (MAC). ARP يصيح في الغرفة: "من عنده IP كذا؟" — الجهاز صاحب IP يرد بـ MAC عنوانه.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+جهازك يريد يتواصل مع 192.168.1.10
+
+<span class="highlight">ARP Request</span> (Broadcast):
+"من عنده IP 192.168.1.10؟ أعطني MAC عنوانك"
+
+<span class="highlight2">ARP Reply</span>:
+"أنا! MAC عندي هو: AA:BB:CC:DD:EE:FF"
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>يعمل تلقائياً في الخلفية. لكن مهم في الأمن — لأن <strong>ARP Spoofing</strong> هجوم شهير يستغل هذا البروتوكول للتنصت على الشبكة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T12 -->
+    <div class="topic-card" id="t12">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">12</span>
+        <div class="topic-title"><h3>نظام أسماء النطاقات</h3><div class="en">DNS</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>DNS (Domain Name System) هو <strong>دفتر عناوين الإنترنت</strong>. يترجم الأسماء المقروءة (google.com) إلى عناوين IP رقمية (142.250.80.46) يفهمها الكمبيوتر.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>بدل ما تحفظ رقم كل شخص في هاتفك، تحفظ اسمه وجهازك يجيب الرقم. DNS نفس الفكرة — بدل ما تحفظ IP كل موقع، تكتب اسمه وDNS يجيب الـ IP.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+تكتب في المتصفح: <span class="highlight">google.com</span>
+
+جهازك يسأل DNS Server:
+"ما هو IP لـ google.com؟"
+
+DNS يرد:
+<span class="highlight2">142.250.80.46</span>
+
+جهازك يتصل بهذا IP مباشرة ✓
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>كل مرة تفتح أي موقع DNS يعمل في الخلفية. مهم في <strong>تشخيص مشاكل الإنترنت</strong> — كثير من المشاكل سببها DNS. تقدر تغيير DNS Server لتحسين السرعة والأمان.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T13 -->
+    <div class="topic-card" id="t13">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">13</span>
+        <div class="topic-title"><h3>التوزيع التلقائي للعناوين</h3><div class="en">DHCP</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>DHCP (Dynamic Host Configuration Protocol) هو بروتوكول <strong>يعطي كل جهاز عنوان IP تلقائياً</strong> لما يتصل بالشبكة، بدلاً من تحديده يدوياً.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل موظف الاستقبال في الفندق. تصل وهو يعطيك مفتاح غرفة متاحة تلقائياً. ما تحتاج تحدد الغرفة بنفسك. DHCP Server = موظف الاستقبال للشبكة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+جوالك يتصل بواي فاي البيت:
+
+<span class="highlight">DHCP Discover</span>: "في أحد هنا؟ أبغا IP"
+<span class="highlight2">DHCP Offer</span>: "تفضل، خذ 192.168.1.7"
+<span class="highlight3">DHCP Request</span>: "حسناً، أقبل هذا الـ IP"
+<span class="highlight">DHCP ACK</span>: "تم! الـ IP ليك لمدة 24 ساعة" ✓
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>يعمل تلقائياً — لذا تقدر توصل أي شبكة بدون إعداد يدوي. مهم في <strong>إدارة الشبكات الكبيرة</strong> والفهم العميق لكيفية توزيع العناوين.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T14 -->
+    <div class="topic-card" id="t14">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">14</span>
+        <div class="topic-title"><h3>بروتوكول ICMP والـ Ping</h3><div class="en">ICMP / Ping</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>ICMP (Internet Control Message Protocol) هو بروتوكول لـ<strong>إرسال رسائل تشخيصية وأخطاء بين الأجهزة</strong>. أداة Ping تعتمد عليه لاختبار الاتصال بجهاز معين.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>Ping مثل طرق الباب ومعرفة إذا أحد في البيت. ترسل "نبضة" لجهاز معين، إذا رجعت = الجهاز موجود وشغّال. إذا ما رجعت = مشكلة في الاتصال.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+<span class="comment"># تجرب الاتصال بجوجل</span>
+ping google.com
+
+<span class="highlight3">Reply from 142.250.80.46: bytes=32 time=18ms</span>
+<span class="highlight3">Reply from 142.250.80.46: bytes=32 time=17ms</span>
+
+<span class="comment"># time = زمن الاستجابة (أقل = أسرع)</span>
+<span class="comment"># Request timeout = مشكلة في الاتصال</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>أول أداة تستخدمها لتشخيص مشاكل الشبكة. كذلك في <strong>اختبار الأمان</strong> — لأن بعض الأجهزة تُحجب من الرد على Ping كإجراء أمني.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 4: CONNECTION -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#F2EBF9">🔗</div>
+      <div>
+        <h2>المجموعة الرابعة — الاتصال</h2>
+        <span>كيف تتحدث التطبيقات مع بعضها</span>
+      </div>
+    </div>
+
+    <!-- T15 -->
+    <div class="topic-card" id="t15">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">15</span>
+        <div class="topic-title"><h3>المنافذ</h3><div class="en">Ports</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Port هو <strong>رقم منطقي يحدد التطبيق أو الخدمة</strong> التي يتوجه إليها الاتصال على الجهاز. IP يوصل للجهاز، والـ Port يوصل للتطبيق الصح داخله.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>IP = عنوان مبنى. Port = رقم الشقة داخل المبنى. الطرد يوصل للمبنى (IP) ثم لشقة معينة (Port). كل تطبيق له "شقته" الخاصة على الجهاز.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+عنوان موقع: <span class="highlight">192.168.1.1</span>:<span class="highlight2">80</span>
+
+<span class="comment">IP (192.168.1.1) = وين الجهاز</span>
+<span class="comment">Port (80) = وين خدمة الويب على الجهاز</span>
+
+نفس الجهاز يقدر يشغل:
+Port <span class="highlight2">80</span>  = خادم الويب
+Port <span class="highlight3">22</span>  = SSH
+Port <span class="highlight">443</span> = HTTPS
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>مهم جداً في <strong>الأمن السيبراني</strong> — فحص المنافذ المفتوحة على جهاز يكشف الخدمات الشغّالة ونقاط الضعف المحتملة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T16 -->
+    <div class="topic-card" id="t16">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">16</span>
+        <div class="topic-title"><h3>المنافذ المعروفة</h3><div class="en">Well-Known Ports</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Well-Known Ports هي <strong>أرقام منافذ معيارية متفق عليها دولياً</strong> لخدمات محددة. تتراوح من 0 إلى 1023. كل خدمة شهيرة لها رقم ثابت.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 الجدول الأساسي</div>
+          <div class="diagram">
+Port <span class="highlight">20/21</span>  → FTP       <span class="comment">(نقل الملفات)</span>
+Port <span class="highlight">22</span>     → SSH       <span class="comment">(اتصال آمن)</span>
+Port <span class="highlight">23</span>     → Telnet    <span class="comment">(اتصال غير آمن)</span>
+Port <span class="highlight2">25</span>     → SMTP      <span class="comment">(إرسال الإيميل)</span>
+Port <span class="highlight2">53</span>     → DNS       <span class="comment">(ترجمة الأسماء)</span>
+Port <span class="highlight3">80</span>     → HTTP      <span class="comment">(مواقع الويب)</span>
+Port <span class="highlight3">443</span>    → HTTPS     <span class="comment">(ويب مشفّر)</span>
+Port <span class="highlight">3389</span>   → RDP       <span class="comment">(سطح مكتب بعيد)</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>تحفظها عشان <strong>تعرف ماذا يعني كل port مفتوح</strong> عند فحص جهاز. Port 22 مفتوح = فيه خدمة SSH. Port 80 = خادم ويب. هذا أساس Network Enumeration.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T17 -->
+    <div class="topic-card" id="t17">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">17</span>
+        <div class="topic-title"><h3>الخدمات</h3><div class="en">Services</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Services هي <strong>برامج تعمل في الخلفية على جهاز أو سيرفر وتستمع على Port معين</strong> لاستقبال الطلبات. كل خدمة تقدم وظيفة محددة على الشبكة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل موظفين في مكتب. موظف الاستقبال (Port 80) يستقبل زوار الويب. موظف الأرشيف (Port 21) يستقبل طلبات الملفات. كل موظف في مكانه ينتظر طلبات معينة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>السيرفر عنده: خدمة Apache تستمع على Port 80 (تخدم الويب)، وخدمة SSH تستمع على Port 22 (تسمح بالاتصال الآمن). كل خدمة مستقلة وتقدم وظيفة مختلفة.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>في الأمن السيبراني، <strong>معرفة الخدمات الشغّالة على جهاز = معرفة نقاط الدخول المحتملة</strong>. خدمة قديمة أو غير مُحدّثة = ثغرة محتملة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T18 -->
+    <div class="topic-card" id="t18">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">18</span>
+        <div class="topic-title"><h3>بروتوكول TCP</h3><div class="en">TCP</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>TCP (Transmission Control Protocol) هو بروتوكول <strong>موثوق ومضمون للتسليم</strong>. يتأكد أن كل البيانات وصلت بالترتيب الصحيح، ويعيد إرسال أي حزمة ضاعت.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>TCP مثل البريد المسجّل — تستلم تأكيداً بالاستلام. إذا ما وصل الطرد، يُعاد إرساله. بطيء أكثر من البريد العادي لكن مضمون 100%.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 المصافحة الثلاثية (3-Way Handshake)</div>
+          <div class="diagram">
+جهازك         السيرفر
+   |               |
+   |──── SYN ─────→|    <span class="comment">"أبغا أتصل"</span>
+   |←── SYN-ACK ───|    <span class="comment">"حسناً، تفضل"</span>
+   |──── ACK ─────→|    <span class="comment">"شكراً، نبدأ"</span>
+   |               |
+   <span class="highlight3">✓ الاتصال تم — الآن يبدأ نقل البيانات</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>يستخدم في كل شيء يحتاج دقة: <strong>المواقع (HTTP)، البريد الإلكتروني، نقل الملفات</strong>. في الأمن، فهم TCP مهم لأن SYN Flood هجوم شهير يستغل المصافحة الثلاثية.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T19 -->
+    <div class="topic-card" id="t19">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">19</span>
+        <div class="topic-title"><h3>بروتوكول UDP</h3><div class="en">UDP</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>UDP (User Datagram Protocol) هو بروتوكول <strong>سريع لكن بدون ضمان التسليم</strong>. يرسل البيانات بدون التأكد من وصولها. مقايضة السرعة مقابل الموثوقية.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>UDP مثل البث المباشر — يرسل الفيديو باستمرار بدون انتظار تأكيد من كل مشاهد. لو ضاعت ثانية من البث ما أهمية، المهم الاستمرارية والسرعة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="example-box">
+            <p>يوتيوب لايف، مكالمات الفيديو (Zoom)، الألعاب الأونلاين — كلها تفضّل UDP. لو ضاعت حزمة بيانات، أفضل تكمل بدلاً من الانتظار — التأخير أسوأ من الانقطاع البسيط.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>استخدم UDP لما <strong>السرعة أهم من الدقة</strong>: البث المباشر، DNS (استجابة سريعة)، والألعاب. استخدم TCP لما الدقة أهم: الملفات والمواقع.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 5: ROUTING -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#FDF0EB">🗺️</div>
+      <div>
+        <h2>المجموعة الخامسة — التوجيه</h2>
+        <span>كيف تجد البيانات طريقها</span>
+      </div>
+    </div>
+
+    <!-- T20 -->
+    <div class="topic-card" id="t20">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">20</span>
+        <div class="topic-title"><h3>الحزم</h3><div class="en">Packets</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Packet هي <strong>وحدة البيانات الأساسية على الشبكة</strong>. أي ملف أو رسالة تُرسل تُقسّم إلى حزم صغيرة، كل حزمة تحمل جزءاً من البيانات + معلومات المصدر والوجهة.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل إرسال أثاث منزل كبير. ما تشحنه كله دفعة واحدة — تقسمه في صناديق (Packets)، كل صندوق له رقم. في الوجهة تجمعهم بالترتيب الصح.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+صورة 3MB تُقسم إلى:
+<span class="highlight">Packet 1/300</span>: Header + Data chunk 1
+<span class="highlight2">Packet 2/300</span>: Header + Data chunk 2
+<span class="highlight3">Packet 3/300</span>: Header + Data chunk 3
+...
+
+<span class="comment">كل packet تسلك مساراً مختلفاً ربما</span>
+<span class="comment">وتُجمّع في الوجهة بالترتيب الصح</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>فهم الـ Packets أساسي لـ<strong>تحليل حركة الشبكة (Packet Analysis)</strong> باستخدام أدوات مثل Wireshark — وهو مهارة أساسية في الأمن السيبراني.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T21 -->
+    <div class="topic-card" id="t21">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">21</span>
+        <div class="topic-title"><h3>التوجيه</h3><div class="en">Routing</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Routing هو <strong>عملية تحديد أفضل مسار للحزمة</strong> من المصدر للوجهة عبر شبكات متعددة. الراوتر هو الجهاز المسؤول عن هذا القرار.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل خرائط جوجل للسيارات — تحدد أفضل طريق من A لـ B. لو الطريق مزدحم، يختار طريقاً آخر. الراوتر يفعل نفس الشيء مع البيانات، كل ثانية، لملايين الحزم.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+جهازك → <span class="highlight">Router 1</span> → <span class="highlight2">Router 2</span> → <span class="highlight3">Router 3</span> → يوتيوب
+
+كل راوتر يقرر:
+"الحزمة هذي وجهتها كذا، أحسن طريق هو..."
+<span class="comment">ويرسلها للراوتر التالي وهكذا حتى تصل</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>فهم Routing يساعد في <strong>تصميم الشبكات، تشخيص مشاكل الاتصال، وفهم كيف يتنقل الترافيك</strong> — مهارة أساسية لمهندسي الشبكات والأمن.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T22 -->
+    <div class="topic-card" id="t22">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">22</span>
+        <div class="topic-title"><h3>ترجمة العناوين</h3><div class="en">NAT</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>NAT (Network Address Translation) هو تقنية <strong>تترجم العناوين الخاصة (Private IP) إلى عنوان عام واحد (Public IP)</strong> للخروج للإنترنت، والعكس عند الرجوع.</p>
+        </div>
+        <div class="block">
+          <div class="block-label analogy">🌍 الربط الواقعي</div>
+          <p>مثل شركة كل موظفيها يتصلون بالخارج عبر رقم هاتف واحد للشركة. الخارج يرى رقم الشركة فقط، لا أرقام الموظفين. NAT يفعل هذا مع عناوين IP.</p>
+        </div>
+        <div class="block">
+          <div class="block-label example">💡 مثال عملي</div>
+          <div class="diagram">
+جهاز 1: <span class="highlight">192.168.1.2</span>  ↘
+جهاز 2: <span class="highlight">192.168.1.3</span>  → <span class="highlight2">Router (NAT)</span> → <span class="highlight3">85.112.44.22</span> → الإنترنت
+جهاز 3: <span class="highlight">192.168.1.4</span>  ↗
+
+<span class="comment">الإنترنت يرى فقط 85.112.44.22</span>
+<span class="comment">الراوتر يعرف لمن يرجع كل رد</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>NAT حل مشكلة نقص عناوين IPv4. كذلك يوفر <strong>طبقة أمان</strong> لأن الأجهزة الداخلية مخفية. يستخدمه الراوتر تلقائياً في كل بيت وشركة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 6: DEVICES -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#E8F5EE">🖥️</div>
+      <div>
+        <h2>المجموعة السادسة — أجهزة الشبكة</h2>
+        <span>كل جهاز وما يفعله بالضبط</span>
+      </div>
+    </div>
+
+    <div class="topic-card" id="t23">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">23</span>
+        <div class="topic-title"><h3>أجهزة الشبكة الأساسية</h3><div class="en">Router / Switch / AP / Firewall</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+
+        <div class="block">
+          <div class="block-label def">🔀 Router — الراوتر</div>
+          <p>يربط شبكتك بالإنترنت ويوجّه الحزم بين الشبكات المختلفة. هو البوابة الرئيسية التي تمر منها كل بياناتك للخارج وتعود منها.</p>
+          <div class="example-box" style="margin-top:10px">
+            <p>مثال واقعي: راوتر البيت الذي يعطيك الإنترنت ويوزعه على كل الأجهزة.</p>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">🔌 Switch — المحول</div>
+          <p>يربط أجهزة متعددة داخل نفس الشبكة المحلية ويوجّه البيانات بينها بكفاءة عبر MAC Address. أذكى من الـ Hub القديم لأنه يرسل لكل جهاز فقط ما يخصه.</p>
+          <div class="example-box" style="margin-top:10px">
+            <p>في مكتب الشركة: Switch يربط 50 كمبيوتر ببعض داخل المبنى قبل ما تخرج للإنترنت عبر الراوتر.</p>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">📡 Access Point — نقطة الوصول</div>
+          <p>يبث إشارة الواي فاي ويربط الأجهزة اللاسلكية بالشبكة السلكية. ليس راوتر — هو مجرد "محطة إشارة" تمد الشبكة الموجودة.</p>
+          <div class="example-box" style="margin-top:10px">
+            <p>في المقهى الكبير: راوتر واحد + عدة Access Points في كل ركن عشان تغطي المكان كله بواي فاي قوي.</p>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">🛡️ Firewall — جدار الحماية</div>
+          <p>يراقب ويتحكم في حركة الشبكة الداخلة والخارجة بناءً على قواعد أمان محددة. يقرر ما يُسمح بمروره وما يُحجب.</p>
+          <div class="example-box" style="margin-top:10px">
+            <p>مثل حارس الأمن عند مدخل المبنى — يفحص كل من يدخل ويخرج ويمنع غير المصرح له. يمكن يكون جهاز مادي أو برنامج.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدم كل جهاز</div>
+          <p>الراوتر للخروج للإنترنت، السويتش لربط الأجهزة داخلياً، Access Point لتوسيع الواي فاي، والـ Firewall <strong>دائماً ضروري</strong> لحماية الشبكة من الهجمات الخارجية والداخلية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 7: SCANNING -->
+  <div class="section-group fade-in">
+    <div class="group-header">
+      <div class="group-icon" style="background:#FDF0EB">🔍</div>
+      <div>
+        <h2>المجموعة السابعة — الفحص والاستكشاف</h2>
+        <span>اكتشف ما يدور على الشبكة</span>
+      </div>
+    </div>
+
+    <!-- T24 -->
+    <div class="topic-card" id="t24">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">24</span>
+        <div class="topic-title"><h3>فحص الشبكة</h3><div class="en">Network Scanning</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Network Scanning هو <strong>عملية استكشاف الشبكة لمعرفة الأجهزة الموجودة والمنافذ المفتوحة والخدمات الشغّالة</strong>. الأداة الأشهر هي nmap.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-label def">🏓 Ping — اختبار الحياة</div>
+          <p>أبسط أداة فحص. ترسل حزمة ICMP وتنتظر الرد. إذا رد الجهاز = شغّال وموجود. إذا ما رد = إما مغلق أو يحجب Ping.</p>
+          <div class="diagram" style="margin-top:10px">
+<span class="comment"># اختبار اتصال بسيط</span>
+ping 192.168.1.1
+
+<span class="comment"># اختبار عدد محدد من المرات</span>
+ping -c 4 google.com
+
+<span class="highlight3">PING google.com: 64 bytes, time=18.2ms ✓</span>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">🗺️ nmap — خريطة الشبكة</div>
+          <p>أداة قوية لفحص الشبكة واكتشاف الأجهزة والمنافذ والخدمات وحتى نظام التشغيل. تُستخدم في الأمن السيبراني واختبار الاختراق.</p>
+          <div class="diagram" style="margin-top:10px">
+<span class="comment"># فحص جهاز معين</span>
+nmap 192.168.1.1
+
+<span class="comment"># فحص كل الشبكة المحلية</span>
+nmap 192.168.1.0/24
+
+<span class="comment"># فحص مفصّل مع الخدمات والإصدارات</span>
+nmap -sV 192.168.1.1
+
+<span class="highlight3">PORT   STATE SERVICE VERSION</span>
+<span class="highlight">22/tcp  open  ssh     OpenSSH 8.4</span>
+<span class="highlight2">80/tcp  open  http    Apache 2.4.51</span>
+<span class="highlight3">443/tcp open  https   nginx 1.21</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>تستخدمه في <strong>اختبار الاختراق (Penetration Testing)</strong> وتدقيق أمان الشبكة. تأكد دائماً أنك مصرّح لك بفحص الشبكة — استخدامه على شبكات غير مصرح بها مخالف للقانون.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- T25 -->
+    <div class="topic-card" id="t25">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-num">25</span>
+        <div class="topic-title"><h3>استكشاف الشبكة</h3><div class="en">Network Enumeration</div></div>
+        <button class="topic-toggle">▼</button>
+      </div>
+      <div class="topic-body open">
+        <div class="block">
+          <div class="block-label def">📖 التعريف</div>
+          <p>Network Enumeration هو <strong>جمع معلومات مفصّلة عن الشبكة</strong>: الأجهزة الموجودة، الخدمات الشغّالة، وإصداراتها. خطوة أساسية في اختبار الاختراق.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-label def">🖥️ معرفة الأجهزة</div>
+          <p>اكتشاف كل جهاز متصل بالشبكة، عنوانه IP وMAC، ونوعه (كمبيوتر، طابعة، كاميرا، إلخ).</p>
+          <div class="diagram" style="margin-top:10px">
+<span class="comment"># فحص الشبكة لاكتشاف كل الأجهزة</span>
+nmap -sn 192.168.1.0/24
+
+<span class="highlight3">Host: 192.168.1.1   (Router)    — Up</span>
+<span class="highlight">Host: 192.168.1.5   (Laptop)    — Up</span>
+<span class="highlight2">Host: 192.168.1.10  (Printer)   — Up</span>
+<span class="highlight3">Host: 192.168.1.15  (Camera)    — Up</span>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">⚙️ معرفة الخدمات</div>
+          <p>بعد معرفة الأجهزة، تفحص كل جهاز لمعرفة ماذا يشغّل. هل فيه خادم ويب؟ SSH؟ قاعدة بيانات؟</p>
+          <div class="diagram" style="margin-top:10px">
+nmap -sV 192.168.1.10
+
+<span class="highlight3">PORT    STATE  SERVICE</span>
+<span class="highlight">22/tcp  open   ssh</span>
+<span class="highlight2">80/tcp  open   http</span>
+<span class="highlight3">3306/tcp open  mysql</span>
+<span class="comment">← قاعدة بيانات مكشوفة! تحقق من أمانها</span>
+          </div>
+        </div>
+
+        <hr class="soft">
+
+        <div class="block">
+          <div class="block-label def">🏷️ معرفة الإصدارات</div>
+          <p>الإصدار القديم = ثغرة محتملة. معرفة إصدار كل خدمة يساعد في تحديد ما إذا كان فيها CVE (ثغرة معروفة).</p>
+          <div class="diagram" style="margin-top:10px">
+nmap -sV --version-intensity 5 192.168.1.10
+
+<span class="highlight3">SERVICE   VERSION</span>
+<span class="highlight">Apache    2.4.29</span>  <span class="comment">← إصدار قديم! في ثغرات معروفة</span>
+<span class="highlight2">OpenSSH   7.4</span>    <span class="comment">← قديم، يحتاج تحديث</span>
+<span class="highlight3">MySQL     5.7.30</span> <span class="comment">← تحقق من CVEs</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label usage">🎯 الفائدة ومتى تستخدمه</div>
+          <p>Enumeration هو <strong>قلب اختبار الاختراق</strong>. بدون معرفة ما على الشبكة، ما تقدر تحمي أو تختبر شيئاً. المعلومة هي السلاح الأول للمدافع والمهاجم على حد سواء.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div style="padding: 40px 60px; border-top: 1px solid var(--border); margin-top: 48px; text-align: center;">
+    <p style="color: var(--text-muted); font-size: 14px;">أكملت جميع المواضيع الـ 25 🎉 — الآن أنت تمتلك الأساس الحقيقي لعالم الشبكات</p>
+    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">الخطوة التالية: طبّق ما تعلمته باستخدام Wireshark وnmap على شبكتك المنزلية</p>
+  </div>
+
+</main>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const btn = header.querySelector('.topic-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? '▼' : '▲';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const allBodies = document.querySelectorAll('.topic-body');
+    const opened = document.querySelectorAll('.topic-body.open').length;
+    const pct = Math.round((opened / allBodies.length) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = pct + '%';
+  }
+
+  // Scroll spy
+  const navItems = document.querySelectorAll('.nav-item');
+  const topics = document.querySelectorAll('.topic-card');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  topics.forEach(t => observer.observe(t));
+
+  // Fade in animation
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const fadeObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.05 });
+  fadeEls.forEach(el => fadeObs.observe(el));
+
+  // Initial progress
+  updateProgress();
+</script>
+</body>
+</html>
